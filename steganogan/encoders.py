@@ -58,10 +58,6 @@ class BasicEncoder(nn.Module):
         x = self._models[0](image)
         x_list = [x]
 
-        for layer in self._models[1:]:
-            x = layer(torch.cat(x_list + [data], dim=1))
-            x_list.append(x)
-
         if self.add_image:
             x = image + x
 
