@@ -24,22 +24,19 @@ class BasicEncoder(nn.Module):
         )
 
     def _build_models(self):
-        self.features = nn.Sequential(
+        """TODO: Implement this function"""
+        model1 = nn.Sequential(
             self._conv2d(3, self.hidden_size),
             nn.LeakyReLU(inplace=True),
             nn.BatchNorm2d(self.hidden_size),
         )
-        self.layers = nn.Sequential(
+        model2 = nn.Sequential(
             self._conv2d(self.hidden_size + self.data_depth, self.hidden_size),
             nn.LeakyReLU(inplace=True),
             nn.BatchNorm2d(self.hidden_size),
-            self._conv2d(self.hidden_size, self.hidden_size),
-            nn.LeakyReLU(inplace=True),
-            nn.BatchNorm2d(self.hidden_size),
             self._conv2d(self.hidden_size, 3),
-            nn.Tanh(),
         )
-        return self.features, self.layers
+        return model1, model2
 
     def __init__(self, data_depth, hidden_size):
         super().__init__()
