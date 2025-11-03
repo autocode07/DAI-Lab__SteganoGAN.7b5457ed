@@ -59,12 +59,6 @@ class BasicDecoder(nn.Module):
     def forward(self, x):
         x = self._models[0](x)
 
-        if len(self._models) > 1:
-            x_list = [x]
-            for layer in self._models[1:]:
-                x = layer(torch.cat(x_list, dim=1))
-                x_list.append(x)
-
         return x
 
 
